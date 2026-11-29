@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ön Muhasebe — İndir</title>
+<meta name="description" content="Ön Muhasebe programını Mac ve Windows için indirin. Müşteri, satış, gider, fatura ve personel takibi.">
+<link rel="icon" href="varlik/simge-192.png">
+<style>
+@font-face{font-family:'Manrope';font-weight:400 800;font-display:swap;src:url('varlik/manrope-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-weight:400 800;font-display:swap;src:url('varlik/manrope-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--zemin:#f5f6f8;--yuzey:#fff;--yazi:#1e2230;--yazi-2:#3a4050;--soluk:#5f6677;--cizgi:#e6e8ee;--mavi:#2f5bd3;--mavi-koyu:#1f3f9c;--mavi-acik:#e3eafc;--sirket:#e8730c;--sirket-acik:#fff1e4;--gider:#7c4ddb;--gider-acik:#f1ebff;--yesil:#16a34a;--yesil-acik:#e7f6ec;--uyari:#8a5a00;--uyari-acik:#fff4d6;--golge:0 1px 2px rgba(20,24,40,.05),0 6px 20px rgba(20,24,40,.06)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;background:var(--zemin);color:var(--yazi);line-height:1.6;font-size:16px}
+a{color:var(--mavi)}
+.kap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:22px 0}
+.marka{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;color:var(--yazi)}
+.marka img{width:34px;height:34px;border-radius:9px}
+.giris{padding:40px 20px 56px;text-align:center}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.alt{font-size:18px;color:var(--yazi-2);max-width:620px;margin:0 auto 32px}
+.indir{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.dugme{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:240px;padding:16px 22px;border-radius:14px;text-decoration:none;font-weight:800;font-size:18px;border:2px solid var(--mavi);color:var(--mavi);background:var(--yuzey);transition:transform .1s}
+.dugme:hover{transform:translateY(-1px)}
+.dugme small{font-weight:600;font-size:13px;opacity:.85}
+.dugme.oneri{background:var(--mavi);color:#fff}
+.surum{margin-top:16px;color:var(--soluk);font-size:14px}
+section{padding:44px 0;border-top:1px solid var(--cizgi)}
+h2{font-size:26px;margin:0 0 20px;letter-spacing:-.01em}
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.kart{background:var(--yuzey);border-radius:14px;padding:18px;box-shadow:var(--golge);border-top:4px solid var(--renk,var(--mavi))}
+.kart h3{margin:0 0 6px;font-size:17px}
+.kart p{margin:0;color:var(--soluk);font-size:15px}
+.turuncu{--renk:var(--sirket)}.mor{--renk:var(--gider)}.yesil{--renk:var(--yesil)}
+.sekmeler{display:flex;gap:8px;margin-bottom:16px}
+.sekme{font:inherit;font-weight:700;padding:9px 18px;border-radius:10px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--yazi-2);cursor:pointer}
+.sekme[aria-selected=true]{background:var(--mavi-acik);border-color:var(--mavi);color:var(--mavi-koyu)}
+.panel{background:var(--yuzey);border-radius:14px;padding:22px 24px;box-shadow:var(--golge)}
+.panel[hidden]{display:none}
+ol{margin:0;padding-left:22px}
+ol li{margin:8px 0}
+.not{background:var(--uyari-acik);color:var(--uyari);border-radius:10px;padding:12px 16px;margin-top:16px;font-size:15px}
+.not b{color:#5c3c00}
+.guven{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.guven li{background:var(--yuzey);border-radius:12px;padding:14px 16px;box-shadow:var(--golge)}
+footer{padding:30px 0 40px;color:var(--soluk);font-size:14px;text-align:center;border-top:1px solid var(--cizgi)}
+@media (max-width:520px){.dugme{min-width:100%}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="kap"><a class="marka" href="./"><img src="varlik/simge-192.png" alt="">Ön Muhasebe</a></div></header>
+
+<main>
+<div class="giris kap">
+  <h1>İşletmenizin hesabı,<br>tek bir yerde.</h1>
+  <p class="alt">Müşteriler, satışlar, şirket alışları, giderler, faturalar ve personel. Sade, renkli ve kolay. Kayıtlarınız yalnız kendi bilgisayarınızda saklanır.</p>
+  <div class="indir">
+    <a class="dugme" id="mac" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Mac.dmg">Mac için indir<small>macOS 13.5 ve üstü · .dmg</small></a>
+    <a class="dugme" id="win" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Windows-Kurulum.exe">Windows için indir<small>Windows 10 ve 11 · .exe</small></a>
+  </div>
+  <p class="surum" id="surum">Her zaman en son sürüm indirilir.</p>
+</div>
+
+<section><div class="kap">
+  <h2>Neler var?</h2>
+  <div class="izgara">
+    <div class="kart yesil"><h3>Müşteriler</h3><p>Satışlar, tahsilatlar, kalan borç, WhatsApp ile ekstre ve hatırlatma.</p></div>
+    <div class="kart turuncu"><h3>Şirketler</h3><p>Alışlar, ödemeler, vadesi yaklaşan ve geçen borçlar.</p></div>
+    <div class="kart mor"><h3>Diğer giderler</h3><p>Günlük harcamalar, KDV ve fiş fotoğrafı.</p></div>
+    <div class="kart"><h3>Fatura ve raporlar</h3><p>Logolu fatura, aylık grafik, KDV özeti ve yedekleme.</p></div>
+  </div>
+</div></section>
+
+<section id="kurulum"><div class="kap">
+  <h2>Kurulum</h2>
+  <div class="sekmeler" role="tablist">
+    <button class="sekme" role="tab" id="s-mac" aria-controls="p-mac" aria-selected="true">Mac</button>
+    <button class="sekme" role="tab" id="s-win" aria-controls="p-win" aria-selected="false">Windows</button>
+  </div>
+  <div class="panel" id="p-mac" role="tabpanel" aria-labelledby="s-mac">
+    <ol>
+      <li>İndirdiğiniz <b>On-Muhasebe-Mac.dmg</b> dosyasını açın.</li>
+      <li><b>Ön Muhasebe</b> simgesini yanındaki <b>Uygulamalar</b> klasörüne sürükleyin.</li>
+      <li>Uygulamalar klasöründen <b>Ön Muhasebe</b>'yi açın.</li>
+    </ol>
+    <div class="not"><b>"Apple doğrulayamadı" uyarısı çıkarsa:</b> <b>Bitti</b>'ye basın. <b>Sistem Ayarları › Gizlilik ve Güvenlik</b>'i açın, aşağıdaki "Ön Muhasebe engellendi" yazısının yanındaki <b>Yine de Aç</b>'a basın ve bilgisayar parolanızı girin. Bu yalnız ilk açılışta bir kez sorulur.</div>
+  </div>
+  <div class="panel" id="p-win" role="tabpanel" aria-labelledby="s-win" hidden>
+    <ol>
+      <li>İndirdiğiniz <b>On-Muhasebe-Windows-Kurulum.exe</b> dosyasını çalıştırın.</li>
+      <li>Kurulum penceresindeki adımları tamamlayın. Yönetici izni gerekmez.</li>
+      <li>Masaüstündeki veya Başlat menüsündeki <b>Ön Muhasebe</b> kısayolundan açın.</li>
+    </ol>
+    <div class="not"><b>"Windows bilgisayarınızı korudu" penceresi çıkarsa:</b> önce <b>Ek bilgi</b>'ye, sonra <b>Yine de çalıştır</b>'a basın. Tarayıcı dosyayı engellerse indirilenler listesinde <b>Sakla</b>'yı seçin.</div>
+  </div>
+  <p>İlk açılışta kullanıcı adınızı ve şifrenizi (en az 8 karakter) belirlersiniz. Ardından kurulum sihirbazı şirket bilgilerinizi adım adım sorar; istediğiniz adımı atlayabilirsiniz. Başka bir program kurmanız gerekmez.</p>
+</div></section>
+
+<section><div class="kap">
+  <h2>Güncelleme: tek düğme</h2>
+  <p>Yeni sürüm çıkınca programın sol menüsünde <b>"Yeni sürüm hazır"</b> yazısı görünür. <b>Hesabım › Güncelle</b>'ye basmanız yeterli. Yeniden indirip kurmanız gerekmez.</p>
+  <ul class="guven">
+    <li><b>Kayıtlarınız silinmez.</b> Program güncellemeden önce kayıtlarınızın yedeğini alır.</li>
+    <li><b>Yalnız gerçek güncelleme kurulur.</b> Her güncelleme dijital imzalıdır; imzası tutmayan paket kurulmaz.</li>
+    <li><b>Kayıtlarınız internete gitmez.</b> Müşteri, satış ve gider bilgileriniz yalnız kendi bilgisayarınızda durur.</li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="kap">Ön Muhasebe · <a href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases">Tüm sürümler ve yenilikler</a></div></footer>
+
+<script>
+(function(){
+  var mac=document.getElementById('mac'),win=document.getElementById('win');
+  var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
+  var isWin=/win/i.test(p);
+  (isWin?win:mac).classList.add('oneri');
+  if(isWin){win.parentNode.insertBefore(win,mac);sec('win');}
+  function sec(ad){
+    ['mac','win'].forEach(function(x){
+      document.getElementById('s-'+x).setAttribute('aria-selected',x===ad);
+      document.getElementById('p-'+x).hidden=x!==ad;
+    });
+  }
+  document.getElementById('s-mac').onclick=function(){sec('mac')};
+  document.getElementById('s-win').onclick=function(){sec('win')};
+  fetch('https://api.github.com/repos/saitenesdogan-bit/on-muhasebe-surumler/releases/latest')
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(r){if(r&&r.tag_name)document.getElementById('surum').textContent='Son sürüm: '+r.tag_name.replace(/^v/,'')+' · Her zaman en son sürüm indirilir.';})
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>
