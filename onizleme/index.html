@@ -350,7 +350,7 @@ footer .marka svg{width:26px;height:26px}
 <a href="#kurulum">Kurulum</a>
 <a href="#sss">Sorular</a>
 </nav>
-<a class="dugme ana kucuk" href="#indir">Ücretsiz indir</a>
+<a class="dugme ana kucuk" id="ust-indir" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Mac.dmg" download>Ücretsiz indir</a>
 </div>
 </header>
 
@@ -361,8 +361,8 @@ footer .marka svg{width:26px;height:26px}
 <h1><span class="satir"><span>İşletmenizin defteri,</span></span><span class="satir"><span class="parla">tek bir yerde.</span></span></h1>
 <p class="alt belir" style="animation-delay:.35s">Müşteriler, satışlar, kasa ve banka, faturalar ve raporlar. Kim ne kadar borçlu, kasada ne var, bu ay ne kazandınız; hepsi tek bakışta.</p>
 <div class="indir belir" style="animation-delay:.5s">
-<a class="dugme ana" id="mac" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Mac.dmg"><svg aria-hidden="true"><use href="#elma"/></svg><span>Mac için indir<small>macOS 13.5 ve üstü</small></span></a>
-<a class="dugme ikinci" id="win" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Windows-Kurulum.exe"><svg aria-hidden="true"><use href="#pencereler"/></svg><span>Windows için indir<small>Windows 10 ve 11</small></span></a>
+<a class="dugme ana" id="mac" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Mac.dmg" download><svg aria-hidden="true"><use href="#elma"/></svg><span>Mac için indir<small>macOS 13.5 ve üstü</small></span></a>
+<a class="dugme ikinci" id="win" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Windows-Kurulum.exe" download><svg aria-hidden="true"><use href="#pencereler"/></svg><span>Windows için indir<small>Windows 10 ve 11</small></span></a>
 </div>
 <div class="tikler-ust belir" style="animation-delay:.65s">
 <span><svg aria-hidden="true"><use href="#tik"/></svg>Ücretsiz</span>
@@ -689,8 +689,8 @@ footer .marka svg{width:26px;height:26px}
 <h2>Defterinizi bugün<br><span class="parla">Kalem'e taşıyın.</span></h2>
 <p>Ücretsiz indirin, bir dakikada kurun. Kayıtlarınız hep sizinle kalsın.</p>
 <div class="indir">
-<a class="dugme ana" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Mac.dmg"><svg aria-hidden="true"><use href="#elma"/></svg><span>Mac için indir<small>macOS 13.5 ve üstü</small></span></a>
-<a class="dugme ikinci" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Windows-Kurulum.exe"><svg aria-hidden="true"><use href="#pencereler"/></svg><span>Windows için indir<small>Windows 10 ve 11</small></span></a>
+<a class="dugme ana" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Mac.dmg" download><svg aria-hidden="true"><use href="#elma"/></svg><span>Mac için indir<small>macOS 13.5 ve üstü</small></span></a>
+<a class="dugme ikinci" href="https://github.com/saitenesdogan-bit/on-muhasebe-surumler/releases/latest/download/On-Muhasebe-Windows-Kurulum.exe" download><svg aria-hidden="true"><use href="#pencereler"/></svg><span>Windows için indir<small>Windows 10 ve 11</small></span></a>
 </div>
 <p class="surum" id="surum">Her zaman en son sürüm indirilir.</p>
 </div>
@@ -717,6 +717,10 @@ var mac=document.getElementById('mac'),win=document.getElementById('win');
 var p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent;
 function sec(ad){['mac','win'].forEach(function(x){document.getElementById('s-'+x).setAttribute('aria-selected',x===ad);document.getElementById('p-'+x).hidden=x!==ad;});}
 if(/win/i.test(p)){win.classList.replace('ikinci','ana');mac.classList.replace('ana','ikinci');win.parentNode.insertBefore(win,mac);sec('win');}
+/* Üstteki düğme: bilgisayara göre doğrudan indirir; telefonda indirme bölümüne gider */
+var ustIndir=document.getElementById('ust-indir');
+if(/android|iphone|ipad|ipod/i.test(navigator.userAgent)){ustIndir.href='#indir';ustIndir.removeAttribute('download');}
+else if(/win/i.test(p)){ustIndir.href=win.href;}
 document.getElementById('s-mac').onclick=function(){sec('mac')};
 document.getElementById('s-win').onclick=function(){sec('win')};
 
