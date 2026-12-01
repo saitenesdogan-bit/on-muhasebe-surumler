@@ -27,7 +27,7 @@ Tüm sürümler ve yenilikler: [Sürümler](https://github.com/saitenesdogan-bit
 
 ## İlk açılış
 
-Kullanıcı adınızı ve şifrenizi (en az 8 karakter) belirleyin. Ardından açılan **kurulum sihirbazı** şirket bilgilerinizi, logonuzu, KDV oranınızı ve müşteri/şirketlerinizin açılış borçlarını adım adım sorar. İstediğiniz adımı atlayıp sonra yapabilirsiniz.
+Size verilen kullanıcı adı ve şifreyle giriş yapın; hesabınızı programı size veren kişi açar, programda hesap oluşturma yoktur. İlk girişte açılan **kurulum sihirbazı** şirket bilgilerinizi, logonuzu, KDV oranınızı ve müşteri/şirketlerinizin açılış borçlarını adım adım sorar. İstediğiniz adımı atlayıp sonra yapabilirsiniz.
 
 ## Güncelleme — kayıtlarınız silinmez
 
